@@ -317,9 +317,9 @@ Title VI of the proposed regulation includes the final provisions, outlining rul
 
 ## Footnotes
 
-- [fn 1] ENISA, ENISA Threat Landscape 2024, https://www.enisa.europa.eu/publications/enisa-threat- landscape-2024
+- [fn 1] ENISA, ENISA Threat Landscape 2024, https://www.enisa.europa.eu/publications/enisa-threat-landscape-2024
 - [fn 2] ENISA, ENISA Threat Landscape 2025.
-- [fn 3] European Commission, The future of European Competitiveness, https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c- f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20c ompetitiveness%20strategy%20for%20Europe.pdf.
+- [fn 3] European Commission, The future of European Competitiveness, https://commission.europa.eu/document/download/97e481fd-2dc3-412d-be4c-f152a8232961_en?filename=The%20future%20of%20European%20competitiveness%20_%20A%20c ompetitiveness%20strategy%20for%20Europe.pdf.
 - [fn 4] JOIN/2025/130 final.
 - [fn 5] COM/2025/148 final.
 - [fn 6] JOIN(2025) 977 final.
@@ -329,7 +329,7 @@ Title VI of the proposed regulation includes the final provisions, outlining rul
 - [fn 10] Commission Implementing Regulation (EU) 2023/203 and Commission Delegated Regulation (EU) 2022/1645.
 - [fn 11] Regulation (EU) 2023/1781 of the European Parliament and of the Council of 13 September 2023 establishing a framework of measures for strengthening Europe’s semiconductor ecosystem and amending Regulation (EU) 2021/694 (Chips Act), OJ L 229, 18.9.2023, pp. 1–53
 - [fn 12] In particular Directives 2014/23/EU, 2014/24/EU and 2014/25/EU.
-- [fn 13] European Commission, Commission launches call for evidence and public consultation on the evaluation of the Public Procurement Directives, https://single-market- economy.ec.europa.eu/news/commission-launches-call-evidence-and-public-consultation-evaluation- public-procurement-directives-2024-12-13_en.
+- [fn 13] European Commission, Commission launches call for evidence and public consultation on the evaluation of the Public Procurement Directives, https://single-market-economy.ec.europa.eu/news/commission-launches-call-evidence-and-public-consultation-evaluation-public-procurement-directives-2024-12-13_en.
 - [fn 14] COM/2025/837 final
 - [fn 15] JOIN/2023/20 final.
 - [fn 16] JOIN/2025/120 final.

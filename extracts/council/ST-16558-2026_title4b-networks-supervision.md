@@ -159,4 +159,4 @@ For the purposes of the effective implementation, supervision and enforcement of
 
 ## Footnotes
 
-- [fn 60] Regulation (EC) No 1008/2008 of the European Parliament and of the Council of 24 September 2008 on common rules for the operation of air services in the Community (Recast) (OJ L 293, 31.10.2008, p. 3-20, ELI: https://eur- lex.europa.eu/eli/reg/2008/1008/oj/eng).
+- [fn 60] Regulation (EC) No 1008/2008 of the European Parliament and of the Council of 24 September 2008 on common rules for the operation of air services in the Community (Recast) (OJ L 293, 31.10.2008, p. 3-20, ELI: https://eur-lex.europa.eu/eli/reg/2008/1008/oj/eng).
