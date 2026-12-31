@@ -43,6 +43,7 @@ The repo deliberately separates three layers so that links stay stable over time
 - **[`docs/provisions/`](docs/provisions/)** — one file per tracked provision.
 - **[`docs/instruments/`](docs/instruments/)** — what changes per amended/repealed instrument (driven by `tracker.yaml` `instruments`).
 - **[`sources/README.md`](sources/README.md)** — the document register.
+- **Dutch memo** (private; needs access) — [Memo Cybersecurity Act: stand van zaken 31 december 2026](https://claude.ai/artifact/PCLWDnu4XUnTej6qiEdvoX).
 - **[`extracts/commission/`](extracts/commission/)** — base-text extracts of the Commission proposal (the diff baseline).
 - **[`extracts/council/`](extracts/council/)** — operative-text extracts of the Council compromise text (ST 16558/26).
 - **[`extracts/parliament/`](extracts/parliament/)** — amendments of the ITRE draft report, the four ITRE amendment files, the IMCO opinion
