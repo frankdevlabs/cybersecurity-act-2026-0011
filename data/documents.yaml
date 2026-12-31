@@ -1,0 +1,521 @@
+# Document register — the SINGLE source of truth for every official document on the file.
+# sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
+#
+# Field reference:
+#   id            stable institutional id (COM-…, ST-…, WK-…, CM-…, OEIL-…, EESC-…)
+#   title         quoted descriptive title
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
+#   date          ISO YYYY-MM-DD
+#   limite        bool — true for Council LIMITE documents
+#   url           authoritative URL (also: celex)
+#   mirror        public copy when the authoritative URL is restricted (LIMITE)
+#   register      Council register reference
+#   national_parliament  national-parliament record hosting a LIMITE text
+#   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
+#   access        omit = fully public; else cite-only | screenshot-only | not-public |
+#                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
+#   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
+
+
+documents:
+  - id: COM-2026-11
+    title: "Proposal for a Regulation on ENISA, the European cybersecurity certification framework and ICT supply chain security (\"The Cybersecurity Act 2\")"
+    body: Commission
+    date: 2026-01-20
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0011
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0011
+    register: "ST 5611/26"
+    mandatory_consultees: "European Economic and Social Committee"
+    local: sources/commission/COM-2026-11_proposal_2026-01-20.pdf
+    notes: >-
+      The proposal this repo tracks. 122 articles, 172 recitals, three annexes; legal basis Art 114
+      TFEU. Repeals Regulation (EU) 2019/881. Also ST 5611/26.
+  - id: COM-2026-11-ANNEX
+    title: "Annexes to the proposal"
+    body: Commission
+    date: 2026-01-20
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-5611-2026-ADD-1/en/pdf
+    register: "ST 5611/26 ADD 1"
+    local: sources/commission/COM-2026-11-ANNEX_annexes_2026-01-20.pdf
+    notes: >-
+      Annex I (conformity assessment bodies), Annex II (key ICT assets for telecom networks), Annex
+      III (correlation table).
+  - id: SWD-2026-11
+    title: "Staff working document — impact assessment"
+    body: Commission
+    date: 2026-01-20
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-5611-2026-ADD-4/en/pdf
+    register: "ST 5611/26 ADD 4"
+    local: sources/commission/SWD-2026-11_impact-assessment_2026-01-20.pdf
+    notes: >-
+      Covers this proposal and the NIS2 amendment 2026/0012.
+  - id: SWD-2026-12
+    title: "Staff working document — summary of the impact assessment"
+    body: Commission
+    date: 2026-01-20
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-5611-2026-ADD-2/en/pdf
+    register: "ST 5611/26 ADD 2"
+    local: sources/commission/SWD-2026-12_impact-assessment-summary_2026-01-20.pdf
+  - id: SEC-2026-11
+    title: "Opinion of the Regulatory Scrutiny Board"
+    body: Commission
+    date: 2026-01-20
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-5611-2026-ADD-3/en/pdf
+    register: "ST 5611/26 ADD 3"
+    local: sources/commission/SEC-2026-11_scrutiny-board-opinion_2026-01-20.pdf
+    notes: >-
+      The date is that of the proposal it was sent with.
+  - id: REG-2019-881
+    title: "Regulation (EU) 2019/881 — the Cybersecurity Act in force"
+    body: Parliament and Council
+    date: 2019-04-17
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0881
+    notes: >-
+      The law that this proposal repeals and replaces. In force until then.
+  - id: WK-4972-2026
+    title: "Member States’ comments on Articles 1–70 of the proposal"
+    body: Council
+    date: 2026-04-07
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-4972-2026-INIT/en/pdf
+    register: "WK 4972/2026"
+    access: "public-via-register"
+    local: sources/council/WK-4972-2026_member-state-comments-arts-1-70_2026-04-07.pdf
+    notes: >-
+      Named comments of 21 delegations on ENISA.
+  - id: WK-5353-2026
+    title: "Member States’ comments on Articles 71–97 of the proposal"
+    body: Council
+    date: 2026-04-22
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-5353-2026-INIT/en/pdf
+    register: "WK 5353/2026"
+    access: "public-via-register"
+    local: sources/council/WK-5353-2026_member-state-comments-arts-71-97_2026-04-22.pdf
+    notes: >-
+      Named comments of 19 delegations on certification.
+  - id: WK-6913-2026
+    title: "Presentation by the Commission on certification of cyber posture"
+    body: Council
+    date: 2026-05-18
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-6913-2026-INIT/en/pdf
+    register: "WK 6913/2026"
+    access: "public-via-register"
+    local: sources/council/WK-6913-2026_commission-presentation-cyber-posture_2026-05-18.pdf
+    notes: >-
+      Slides for the working party of 18 May 2026.
+  - id: ST-9399-2026
+    title: "Presidency progress report"
+    body: Council
+    date: 2026-05-22
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/ST-9399-2026-INIT/en/pdf
+    register: "ST 9399/26"
+    access: "public-via-register"
+    local: sources/council/ST-9399-2026_progress-report_2026-05-22.pdf
+    notes: >-
+      State of the talks on this file and on 2026/0012 under the Cypriot Presidency, without names
+      of Member States.
+  - id: WK-7571-2026
+    title: "First Presidency compromise text — Titles II and III"
+    body: Council
+    date: 2026-05-27
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-7571-2026-INIT/en/pdf
+    register: "WK 7571/2026"
+    access: "public-via-register"
+    local: sources/council/WK-7571-2026_compromise-titles-2-3_2026-05-27.pdf
+    notes: >-
+      ENISA and certification. Not transcribed: superseded by ST 16558/26.
+  - id: WK-11064-2026
+    title: "Member States’ comments on the first compromise text, Articles 71–97"
+    body: Council
+    date: 2026-07-29
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-11064-2026-INIT/en/pdf
+    register: "WK 11064/2026"
+    access: "public-via-register"
+    local: sources/council/WK-11064-2026_member-state-comments-title-3_2026-07-29.pdf
+    notes: >-
+      Named comments of 18 delegations on certification.
+  - id: WK-11263-2026
+    title: "Second Presidency compromise text — Title III"
+    body: Council
+    date: 2026-08-07
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-11263-2026-INIT/en/pdf
+    register: "WK 11263/2026"
+    access: "public-via-register"
+    local: sources/council/WK-11263-2026_compromise-title-3-rev2_2026-08-07.pdf
+    notes: >-
+      Certification. Not transcribed: superseded by ST 16558/26.
+  - id: WK-13545-2026
+    title: "Explanatory note of the Presidency on Title III"
+    body: Council
+    date: 2026-09-04
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-13545-2026-INIT/en/pdf
+    register: "WK 13545/2026"
+    access: "public-via-register"
+    local: sources/council/WK-13545-2026_explanatory-note-title-3_2026-09-04.pdf
+    notes: >-
+      Explains WK 11263/2026.
+  - id: WK-13734-2026
+    title: "Second Presidency compromise text — recitals and Titles I and II, as a table for comments"
+    body: Council
+    date: 2026-09-08
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-13734-2026-INIT/en/pdf
+    register: "WK 13734/2026"
+    access: "public-via-register"
+    local: sources/council/WK-13734-2026_compromise-titles-1-2-rev2-table_2026-09-08.pdf
+    notes: >-
+      The compromise text itself is not on the register under its own number.
+  - id: WK-14487-2026
+    title: "First Presidency compromise text — Title IV"
+    body: Council
+    date: 2026-09-22
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-14487-2026-INIT/en/pdf
+    register: "WK 14487/2026"
+    access: "public-via-register"
+    local: sources/council/WK-14487-2026_compromise-title-4_2026-09-22.pdf
+    notes: >-
+      ICT supply chain. Partly blacked out in the public version. Not transcribed: superseded by ST
+      16558/26.
+  - id: WK-14500-2026
+    title: "Explanatory note of the Presidency on Title IV"
+    body: Council
+    date: 2026-09-22
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-14500-2026-INIT/en/pdf
+    register: "WK 14500/2026"
+    access: "public-via-register"
+    local: sources/council/WK-14500-2026_explanatory-note-title-4_2026-09-22.pdf
+    notes: >-
+      Explains WK 14487/2026.
+  - id: WK-14896-2026
+    title: "Member States’ comments on the second compromise text, recitals and Articles 1–70"
+    body: Council
+    date: 2026-09-29
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-14896-2026-INIT/en/pdf
+    register: "WK 14896/2026"
+    access: "public-via-register"
+    local: sources/council/WK-14896-2026_member-state-comments-titles-1-2_2026-09-29.pdf
+    notes: >-
+      Named comments of 16 delegations.
+  - id: WK-15415-2026
+    title: "Member States’ comments on the first compromise text, Title IV and recitals"
+    body: Council
+    date: 2026-10-13
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-15415-2026-INIT/en/pdf
+    register: "WK 15415/2026"
+    access: "public-via-register"
+    notes: >-
+      Named comments of 11 delegations on the ICT supply chain; the date is that of the last update.
+      An image scan of 37 MB, so link-only.
+  - id: ST-15579-2026
+    title: "Confirmatory application for access to the compromise text on Title IV"
+    body: Council
+    date: 2026-11-09
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-15579-2026-INIT/en/pdf
+    register: "ST 15579/26"
+    local: sources/council/ST-15579-2026_access-to-documents-title-4_2026-11-09.pdf
+    notes: >-
+      Contains the partial refusal of 6 November 2026 and its reasons.
+  - id: ST-16558-2026
+    title: "Presidency compromise text on the whole act"
+    body: Council
+    date: 2026-12-02
+    limite: true
+    url: https://aeur.eu/f/ory
+    register: "ST 16558/26"
+    mirror: https://aeur.eu/f/ory
+    access: "public-via-journalist"
+    notes: >-
+      The latest Council text and the baseline for the Council layer. LIMITE and not on the public
+      register on 31 December 2026; read from the copy published by Agence Europe. The PDF is not
+      hosted here; the text is transcribed in full.
+  - id: WK-283-2026
+    title: "State of play of files with public procurement provisions (REV 6)"
+    body: Council
+    date: 2026-12-03
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-283-2026-REV-6/en/pdf
+    register: "WK 283/2026 REV 6"
+    access: "public-via-register"
+    local: sources/council/WK-283-2026_state-of-play-procurement-files_2026-12-03.pdf
+    notes: >-
+      Names the expected dates for this file: Coreper 9 December, trilogues from March 2027,
+      adoption in October 2027.
+  - id: ST-17078-2026
+    title: "Draft minutes of the Telecom Council of 30 November and 1 December 2026"
+    body: Council
+    date: 2026-12-16
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-17078-2026-INIT/en/pdf
+    register: "ST 17078/26"
+    local: sources/council/ST-17078-2026_minutes-telecom-council_2026-12-16.pdf
+    notes: >-
+      The Council took note of information from the Presidency.
+  - id: OEIL-2026-0011
+    title: "Procedure file 2026/0011(COD)"
+    body: Parliament
+    date: 2026-01-20
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0011(COD)
+    notes: >-
+      Committees, rapporteurs, documents and dates.
+  - id: ITRE-PR-792222
+    title: "ITRE draft report, amendments 1–164"
+    body: Parliament
+    date: 2026-09-18
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ITRE-PR-792222_EN.pdf
+    register: "PE792.222v01-00"
+    local: sources/parliament/ITRE-PR-792222_draft-report_2026-09-18.pdf
+    notes: >-
+      Rapporteur Markéta Gregorová (Greens/EFA). Presented in committee on 8 October 2026.
+  - id: ITRE-AM-796470
+    title: "Amendments tabled in ITRE, 165–464"
+    body: Parliament
+    date: 2026-10-13
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ITRE-AM-796470_EN.pdf
+    register: "PE796.470"
+    local: sources/parliament/ITRE-AM-796470_amendments-165-464_2026-10-13.pdf
+    notes: >-
+      By members of the committee; not a committee line.
+  - id: ITRE-AM-796484
+    title: "Amendments tabled in ITRE, 465–764"
+    body: Parliament
+    date: 2026-10-13
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ITRE-AM-796484_EN.pdf
+    register: "PE796.484"
+    local: sources/parliament/ITRE-AM-796484_amendments-465-764_2026-10-13.pdf
+    notes: >-
+      By members of the committee; not a committee line.
+  - id: ITRE-AM-796485
+    title: "Amendments tabled in ITRE, 765–1004"
+    body: Parliament
+    date: 2026-10-13
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ITRE-AM-796485_EN.pdf
+    register: "PE796.485"
+    local: sources/parliament/ITRE-AM-796485_amendments-765-1004_2026-10-13.pdf
+    notes: >-
+      By members of the committee; not a committee line.
+  - id: ITRE-AM-796501
+    title: "Amendment tabled in ITRE, 1005"
+    body: Parliament
+    date: 2026-10-13
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ITRE-AM-796501_EN.pdf
+    register: "PE796.501"
+    local: sources/parliament/ITRE-AM-796501_amendment-1005_2026-10-13.pdf
+    notes: >-
+      By members of the committee; not a committee line.
+  - id: BUDG-AM-797612
+    title: "Amendments tabled in BUDG, 16–51"
+    body: Parliament
+    date: 2026-11-06
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/BUDG-AM-797612_EN.pdf
+    register: "PE797.612"
+    local: sources/parliament/BUDG-AM-797612_amendments-16-51_2026-11-06.pdf
+    notes: >-
+      Amendments to the draft of the budgetary assessment. Register only.
+  - id: IMCO-AD-796192
+    title: "IMCO opinion"
+    body: Parliament
+    date: 2026-11-13
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/IMCO-AD-796192_EN.pdf
+    register: "PE796.192v02-00"
+    local: sources/parliament/IMCO-AD-796192_opinion_2026-11-13.pdf
+    notes: >-
+      Rapporteur Maria Guzenina (S&D). Adopted on 10 November 2026 with 38 votes for, 4 against and
+      5 abstentions; on Oeil since 4 December 2026. 329 amendments.
+  - id: BUDG-AD-788809
+    title: "BUDG budgetary assessment"
+    body: Parliament
+    date: 2026-12-18
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/BUDG-AD-788809_EN.pdf
+    register: "PE788.809"
+    local: sources/parliament/BUDG-AD-788809_budgetary-assessment_2026-12-18.pdf
+    notes: >-
+      Rapporteur Hélder Sousa Silva (EPP). 17 amendments.
+  - id: EPRS-789345
+    title: "EPRS briefing on the revision of the Cybersecurity Act"
+    body: Parliament
+    date: 2026-06-16
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0011(COD)
+    notes: >-
+      Background paper of the research service of Parliament, listed on Oeil. No position.
+  - id: EDPB-EDPS-JO-4-2026
+    title: "EDPB-EDPS Joint Opinion 4/2026 on the Cybersecurity Act 2 proposals"
+    body: EDPB and EDPS
+    date: 2026-03-18
+    limite: false
+    url: https://www.edps.europa.eu/system/files/2026-03/edpb_edps_jointopinion_202604_on_the_cybersecurity_act_2_proposals_en.pdf
+    local: sources/edpb-edps/EDPB-EDPS-JO-4-2026_joint-opinion_2026-03-18.pdf
+    notes: >-
+      Also covers 2026/0012. Digest in docs/advisory/README.md.
+  - id: EESC-INT-1109
+    title: "EESC opinion INT/1109"
+    body: EESC
+    date: 2026-04-29
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-8980-2026-INIT/en/pdf
+    register: "ST 8980/26"
+    local: sources/advisory/EESC-INT-1109_opinion_2026-04-29.pdf
+    notes: >-
+      Rapporteur Miroslav Hajnoš; adopted with 193 votes for and none against. OJ C, C/2026/3549,
+      22.7.2026. Also covers 2026/0012. Hosted copy: ST 8980/26.
+  - id: COR-983-2026
+    title: "CoR opinion \"Cybersecurity Review and Digital Networks Act\""
+    body: CoR
+    date: 2026-10-13
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-15800-2026-INIT/en/pdf
+    register: "ST 15800/26"
+    local: sources/advisory/COR-983-2026_opinion_2026-10-13.pdf
+    notes: >-
+      Rapporteur Zdeněk Hřib. Also covers 2026/0012 and the Digital Networks Act, 2026/0013. Sent to
+      the Council on 12 November 2026, ST 15800/26.
+  - id: WK-13973-2026
+    title: "Non-paper of Estonia, Finland, the Netherlands, Poland and Sweden on Title IV"
+    body: Council
+    date: 2026-09-14
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-13973-2026-INIT/en/pdf
+    register: "WK 13973/2026"
+    access: "public-via-register"
+    local: sources/member-states/WK-13973-2026_non-paper-title-4_2026-09-14.pdf
+    notes: >-
+      On the ICT supply chain.
+  - id: NL-KST-22112-4286
+    title: "BNC-fiche on the revision of the Cybersecurity Act"
+    body: Netherlands
+    date: 2026-03-06
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-4286.html
+    register: "Kamerstuk 22 112, nr. 4286"
+    local: sources/member-states/NL-KST-22112-4286_bnc-fiche_2026-03-06.pdf
+    notes: >-
+      First assessment by the Dutch cabinet, the main source for the Dutch position. The date is
+      that of the cover letter.
+  - id: NL-ATR-2026-03
+    title: "ATR advice on the BNC-fiche"
+    body: "ATR (Netherlands)"
+    date: 2026-03-13
+    limite: false
+    url: https://www.adviescollegeregeldruk.nl/actueel/nieuws/2026/03/13/kabinetsstandpunt-op-herziene-cybersecurity-act-nog-te-vaag
+    notes: >-
+      Dutch advisory board on regulatory burden. The advice is of 11 February 2026; the date is that
+      of the news item.
+  - id: NL-KST-22112-4389
+    title: "Written consultation of the Tweede Kamer on the BNC-fiches on cybersecurity"
+    body: Netherlands
+    date: 2026-06-19
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-4389.html
+    register: "Kamerstuk 22 112, nr. 4389"
+    notes: >-
+      Published on 29 June 2026.
+  - id: NL-H-TK-94-24
+    title: "Debate of the Tweede Kamer on the BNC-fiches (tweeminutendebat)"
+    body: Netherlands
+    date: 2026-09-08
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/h-tk-20252026-94-24.html
+    register: "Handelingen TK 2025–2026, nr. 94, item 24"
+    local: sources/member-states/NL-H-TK-94-24_debate_2026-09-08.pdf
+  - id: NL-H-TK-4-13
+    title: "Votes of the Tweede Kamer on the motions"
+    body: Netherlands
+    date: 2026-09-22
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/h-tk-20262027-4-13.html
+    register: "Handelingen TK 2026–2027, nr. 4, item 13"
+    local: sources/member-states/NL-H-TK-4-13_votes-on-motions_2026-09-22.pdf
+    notes: >-
+      Motions nrs. 4427, 4428 and 4429 on this file adopted.
+  - id: NL-KST-32317-1040
+    title: "Report of the Justice and Home Affairs Council, with the Dutch non-paper on the supply chain"
+    body: Netherlands
+    date: 2026-10-16
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1278470.html
+    register: "Kamerstuk 32 317, nr. 1040"
+    local: sources/member-states/NL-KST-32317-1040_report-jha-council_2026-10-16.pdf
+    notes: >-
+      Published on 5 November 2026.
+  - id: NL-AH-622
+    title: "Answers to questions in Parliament on connected vehicles"
+    body: Netherlands
+    date: 2026-11-13
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/ah-tk-20262027-622.html
+    register: "Aanhangsel Handelingen 2026–2027, nr. 622"
+    notes: >-
+      On measures against high-risk suppliers.
+  - id: GSMA-CONNECT-EUROPE
+    title: "Joint views of Connect Europe and GSMA Europe"
+    body: GSMA Europe and Connect Europe
+    date: 2026-05-01
+    limite: false
+    url: https://www.gsma.com/about-us/regions/europe/wp-content/uploads/2026/05/Connect-Europe-GSMA-Europe-joint-views-on-the-CSA2-proposal-1.pdf
+    local: sources/stakeholders/GSMA-CONNECT-EUROPE_joint-views_2026-05-01.pdf
+    notes: >-
+      May 2026; the day is not in the document.
+  - id: EURELECTRIC-CSA2
+    title: "Eurelectric response to the proposal"
+    body: Eurelectric
+    date: 2026-05-01
+    limite: false
+    url: https://www.eurelectric.org/wp-content/uploads/2026/05/Response-to-EU-Cybersecurity-Act-II.pdf
+    local: sources/stakeholders/EURELECTRIC-CSA2_response_2026-05-01.pdf
+    notes: >-
+      May 2026; the day is not in the document.
+  - id: BEREC-BOR-26-88-19
+    title: "BEREC on the phase-out of high-risk vendors"
+    body: BEREC
+    date: 2026-06-02
+    limite: false
+    url: https://www.berec.europa.eu/system/files/2026-06/BoR%20%2826%29%2088_19_%20HRV%20Phase-Out%20under%20CSA2%20_DNA%20Framework_.pdf
+    local: sources/stakeholders/BEREC-BOR-26-88-19_phase-out-high-risk-vendors_2026-06-02.pdf
+    notes: >-
+      BoR (26) 88_19.
+  - id: ORGALIM-CSA2
+    title: "Orgalim position paper"
+    body: Orgalim
+    date: 2026-06-26
+    limite: false
+    url: https://orgalim.eu/wp-content/uploads/Orgalim-position-paper-on-the-Cybersecurity-Act-2.pdf
+    local: sources/stakeholders/ORGALIM-CSA2_position-paper_2026-06-26.pdf
+  - id: ACEA-CSA2
+    title: "ACEA position paper"
+    body: ACEA
+    date: 2026-07-01
+    limite: false
+    url: https://www.acea.auto/files/ACEA-Position-paper-on-Cybersecurity-Act-2.pdf
+    local: sources/stakeholders/ACEA-CSA2_position-paper_2026-07-01.pdf
+    notes: >-
+      July 2026; the day is not in the document.

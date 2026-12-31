@@ -1,0 +1,266 @@
+# ============================================================================
+# tracker.yaml — the SINGLE source of truth for this tracker's file identity.
+#
+# This is the one place that says *which* EU file this repo follows. Everything
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
+#
+# This tracker follows file 2026/0011 (COD) — the revision of the Cybersecurity Act.
+# The daily routine's prompt (~/law-tracker/prompt-csa.md) mirrors the watchlist
+# below: change both together.
+# ============================================================================
+
+# --- Identity ---------------------------------------------------------------
+file_id: "2026/0011 (COD)"                # interinstitutional file number + procedure type
+short_name: "Cybersecurity Act revision (CSA2)"
+strand: "cybersecurity — mandate of ENISA, European certification of products, services and entities, security of ICT supply chains and high-risk suppliers"
+
+proposal:
+  id: "COM(2026) 11"                      # Commission proposal id (without "final")
+  date: "2026-01-20"                      # ISO
+  swd: "SWD(2026) 11"                     # impact assessment; SWD(2026) 12 is the summary
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0011"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0011(COD)"
+
+# Files that are easy to confuse with this one and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+keep_apart:
+  - file_id: "2026/0012 (COD)"
+    note: "NIS2 amendment, COM(2026) 13 — proposed on the same day, same lead committee and same rapporteur; tracked in the NIS2 sibling repo"
+  - file_id: "2022/2555"
+    note: "NIS2 Directive and its Dutch implementation, the Cyberbeveiligingswet — tracked in its own sibling repo; Title IV uses its list of sectors and entities"
+  - file_id: "2024/2847"
+    note: "Cyber Resilience Act — security of products with digital elements; tracked in its own sibling repo"
+  - file_id: "2025/0360 (COD)"
+    note: "Digital omnibus on data and cyber — proposes the single-entry point for incident reports; tracked in its own sibling repo"
+  - file_id: "2026/0138 (COD)"
+    note: "Cloud and AI Development Act — cloud sovereignty in public procurement; tracked in its own sibling repo"
+  - file_id: "2026/0013 (COD)"
+    note: "Digital Networks Act — telecom rules; not tracked"
+
+legal_bases: ["Article 114 TFEU"]         # per the citations of COM(2026) 11
+
+# Existing law this file amends or builds on.
+instruments:
+  - { name: "Cybersecurity Act (repealed and replaced)", celex: "2019/881" }
+  - { name: "NIS2 Directive (entities, incident reporting, supervision)", celex: "2022/2555" }
+  - { name: "Cyber Resilience Act (single reporting platform, presumption of conformity)", celex: "2024/2847" }
+  - { name: "Cyber Solidarity Act (EU Cybersecurity Reserve)", celex: "2025/38" }
+  - { name: "Regulation on standardisation", celex: "1025/2012" }
+
+# The per-version operative-text file set under extracts/. EACH compromise
+# version gets one file per slice, named ST-<nnnn>-<yyyy>_<slice>.md, so
+# `git diff` between versions lines up.
+# Follows COM(2026) 11's own titles (122 articles, five titles, three annexes).
+extract_slices:
+  - title1-general                        # Arts 1–2 — subject matter, scope, definitions
+  - title2a-enisa-tasks                   # Arts 3–23 — ENISA: mission, objectives, tasks
+  - title2b-enisa-organisation            # Arts 24–70 — ENISA: organisation, budget, staff, general provisions
+  - title3a-certification-schemes         # Arts 71–84 — certification schemes, assurance levels, certificates
+  - title3b-certification-governance      # Arts 85–97 — national authorities, conformity bodies, complaints
+  - title4a-supply-chain-framework        # Arts 98–109 — risk assessments, countries and suppliers of concern, measures
+  - title4b-networks-supervision          # Arts 110–117 — electronic communications networks, supervision, penalties
+  - title5-final                          # Arts 118–122 — committee, delegated acts, evaluation, repeal ("Title VI" in the source)
+  - annexes                               # Annexes I–III
+  - recitals                              # all recitals
+  - memorandum                            # explanatory memorandum (Commission only)
+
+# OLP actor skeleton for STATUS.md "Where each institution stands".
+co_legislators:
+  council:
+    config: "Transport, Telecommunications and Energy (Telecom); Horizontal Working Party on Cyber Issues"
+  parliament:
+    committees_responsible: ["ITRE"]
+    committees_opinion: ["IMCO", "BUDG"]
+
+# Advisory bodies that must be / have been consulted (drives the STATUS advisory table).
+advisory_bodies: ["EDPB-EDPS", "EESC", "CoR"]
+
+# ============================================================================
+# Watchlist — the sources the daily tracker monitors. Consumed by
+# .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
+# ============================================================================
+watchlist:
+  sources:
+    # --- Tier 1: institutional ---------------------------------------------
+    T1-01:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2026/0011(COD) (HTML)"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0011(COD)"
+      document_id: OEIL-2026-0011
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        Rapporteurs, committee dates, vote, plenary forecasts and contributions of national parliaments. Entries under "Transparency" are meeting records written by members themselves: they are no proof of an appointment.
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex Cellar — Commission proposal (CELEX 52026PC0011)"
+      url: "https://publications.europa.eu/resource/celex/52026PC0011"
+      document_id: COM-2026-11
+      affects: [extracts/commission/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Machine-readable fallback for AWS-WAF-blocked EUR-Lex pages. Base text rarely changes; a corrigendum would show here.
+    T1-03:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex — Cybersecurity Act revision, procedure history (HIS page)"
+      url: "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52026PC0011"
+      affects: [STATUS.md, TIMELINE.md]
+      notes: >-
+        EUR-Lex bot-blocks (202/WAF); fetch with ~/law-tracker/lib/fetch_blocked_doc.py.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "Council register — ST 16558/2026 (compromise text on the whole act)"
+      url: "https://data.consilium.europa.eu/doc/document/ST-16558-2026-INIT/en/pdf"
+      document_id: ST-16558-2026
+      affects: [extracts/council/, docs/provisions/, STATUS.md, TIMELINE.md, docs/institutional-positions.md, data/positions.csv]
+      notes: >-
+        HIGHEST PRIORITY. ST 16558/26 is LIMITE and gives 404 on the register; 200 means it was released. A next version or a mandate text first shows in the press (T2-01, T2-02). A new ST version -> transcribe-council-extract skill, then cascade through provisions/positions. OUTAGE SIGNATURE: HTTP 500 + 0 bytes. Probe a control document (.../ST-9000-2025-INIT/en/pdf); if that fails too it is a host-side outage: wait and re-poll.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "Council register — WK 283/2026, state of play of procurement and digital files (next revision)"
+      url: "https://data.consilium.europa.eu/doc/document/WK-283-2026-REV-7/en/pdf"
+      document_id: WK-283-2026
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        Overview by the Council services with the expected dates of the mandate, the trilogues and adoption. REV 6 (3 December 2026) is on file. 404 is normal until REV 7 is released; then register it and move this URL to REV 8.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "EP ITRE committee — latest documents on the Cybersecurity Act revision"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=ITRE"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        ITRE leads; rapporteur Markéta Gregorová, also rapporteur for the NIS2 amendment 2026/0012 (COD). Poll with ~/law-tracker/lib/ep_committee_docs.py ITRE --match-title '(?i)european union agency for cybersecurity|2026/0011'; compare each pe_ref with seen_refs. Titles that start with "Amending Directive (EU) 2022/2555" belong to 2026/0012 (COD), not to this file. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "EP IMCO committee — latest documents on the Cybersecurity Act revision"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=IMCO"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        IMCO: opinion of rapporteur Maria Guzenina, adopted 10 November 2026. Poll with ~/law-tracker/lib/ep_committee_docs.py IMCO --match-title '(?i)european union agency for cybersecurity|2026/0011'; compare each pe_ref with seen_refs. Titles that start with "Amending Directive (EU) 2022/2555" belong to 2026/0012 (COD), not to this file. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-08:
+      tier: T1
+      kind: institutional
+      label: "EP BUDG committee — latest documents on the Cybersecurity Act revision"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=BUDG"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        BUDG: budgetary assessment of rapporteur Hélder Sousa Silva, 18 December 2026. Poll with ~/law-tracker/lib/ep_committee_docs.py BUDG --match-title '(?i)european union agency for cybersecurity|2026/0011'; compare each pe_ref with seen_refs. Titles that start with "Amending Directive (EU) 2022/2555" belong to 2026/0012 (COD), not to this file. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-09:
+      tier: T1
+      kind: institutional
+      label: "Commission — Cybersecurity Act policy page"
+      url: "https://digital-strategy.ec.europa.eu/en/policies/cybersecurity-act"
+      affects: [STATUS.md, TIMELINE.md, docs/commission-proposal.md]
+      notes: >-
+        Policy page on the act in force and its revision. Only a change in substance counts.
+    T1-10:
+      tier: T1
+      kind: institutional
+      label: "Commission — questions and answers on the cybersecurity package"
+      url: "https://digital-strategy.ec.europa.eu/en/faqs/cybersecurity-package-questions-answers"
+      affects: [STATUS.md, TIMELINE.md, docs/commission-proposal.md]
+      notes: >-
+        Explanation by the Commission; also covers the NIS2 amendment. Only a change in substance counts.
+    T1-11:
+      tier: T1
+      kind: institutional
+      label: "ENISA — certification website"
+      url: "https://certification.enisa.europa.eu/"
+      affects: [docs/provisions/certification-schemes.md, STATUS.md]
+      notes: >-
+        Schemes under the act in force, Regulation (EU) 2019/881. A newly adopted scheme (EUCS, EU5G, managed security services, identity wallets) changes the starting point of Title III.
+    T1-12:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — all publications with 'Cybersecurity Act'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22Cybersecurity%20Act%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query, newest first. Many hits mention the act only in passing; open the document before filing it as relevant. Overlaps T1-13 and T1-14: one issue per document.
+    T1-13:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 22112 (BNC-fiches)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2222112%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The BNC-fiche is nr. 4286, the written consultation nr. 4389, the motions nrs. 4427 to 4429. Later letters on the file can appear here.
+    T1-14:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 21501-33 (Raad voor Vervoer, Telecommunicatie en Energie)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2221501-33%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Annotated agendas and reports of the Telecom Council, which handles the file.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
+    T2-01:
+      tier: T2
+      kind: stakeholder
+      label: "Telecom Review Europe — RSS"
+      url: "https://www.telecomrevieweurope.com/feed/"
+      affects: [STATUS.md, TIMELINE.md, docs/stakeholders.md, docs/institutional-positions.md]
+      notes: >-
+        Trade press; reported on the Council meeting of 14 December 2026. General feed: only items that name the Cybersecurity Act or high-risk suppliers in the EU are relevant. Secondary source: confirm on Tier 1.
+    T2-02:
+      tier: T2
+      kind: stakeholder
+      label: "2eu.brussels — news"
+      url: "https://2eu.brussels/en/news"
+      affects: [STATUS.md, TIMELINE.md, docs/stakeholders.md]
+      notes: >-
+        News on EU files. Secondary source only: use it to spot a step or a leaked text, confirm on Tier 1.
+    T2-03:
+      tier: T2
+      kind: stakeholder
+      label: "Connect Europe — news"
+      url: "https://www.connecteurope.org/news"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Association of telecom operators; wants Title IV narrowed.
+    T2-04:
+      tier: T2
+      kind: stakeholder
+      label: "Orgalim — news"
+      url: "https://orgalim.eu/news/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Technology industry; position paper of 26 June 2026 is on file.
+    T2-05:
+      tier: T2
+      kind: stakeholder
+      label: "Eurelectric — news"
+      url: "https://www.eurelectric.org/news/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Electricity industry; response of May 2026 is on file.
+    T2-06:
+      tier: T2
+      kind: stakeholder
+      label: "BEREC — latest news"
+      url: "https://www.berec.europa.eu/en/news/latest-news"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Telecom regulators; report on the phase-out of high-risk vendors is on file.
+    T2-07:
+      tier: T2
+      kind: stakeholder
+      label: "DIGITALEUROPE — news"
+      url: "https://www.digitaleurope.org/news/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Digital industry association. No statement on this file in the repo yet.
+    T2-08:
+      tier: T2
+      kind: stakeholder
+      label: "Eunews — EU institutional news RSS (English)"
+      url: "https://www.eunews.it/en/feed/"
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        Secondary source only: use it to spot a step, confirm on Tier 1.
