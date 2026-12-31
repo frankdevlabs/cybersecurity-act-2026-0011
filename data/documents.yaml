@@ -245,10 +245,11 @@ documents:
     register: "ST 16558/26"
     mirror: https://aeur.eu/f/ory
     access: "public-via-journalist"
+    local: sources/council/ST-16558-2026_council-presidency-compromise_2026-12-02.pdf
     notes: >-
       The latest Council text and the baseline for the Council layer. LIMITE and not on the public
-      register on 31 December 2026; read from the copy published by Agence Europe. The PDF is not
-      hosted here; the text is transcribed in full.
+      register on 31 December 2026. Hosted copy as published by Agence Europe, with its watermark;
+      the text is transcribed in full.
   - id: WK-283-2026
     title: "State of play of files with public procurement provisions (REV 6)"
     body: Council

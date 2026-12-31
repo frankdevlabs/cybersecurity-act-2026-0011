@@ -58,10 +58,9 @@ The repo deliberately separates three layers so that links stay stable over time
 2. **Deep-link into extracts, not PDFs.** GitHub's PDF viewer does not support reliable
    `#page=` anchors, so to point at a specific article use the markdown extract's heading anchor,
    e.g. `extracts/commission/COM-2026-11_title4a-supply-chain-framework.md#article-103`.
-3. **Source PDFs are committed in `sources/`**, with two exceptions. The compromise text ST 16558/26 is a LIMITE text that leaked: the
-   repo has the extracts and a link to the copy at Agence Europe, not the PDF. WK 15415/26 is only linked because of its size. The
-   register also records the document number and the Council register reference. See [`NOTICE`](NOTICE) §2. The markdown extracts
-   in [`extracts/`](extracts/) remain the *linkable* working copies — link `extracts/...md#anchor`, not `sources/...pdf#page`.
+3. **Source PDFs are committed in `sources/`**, including LIMITE texts such as the compromise text ST 16558/26. WK 15415/26 is only
+   linked because of its size. The register also records the document number, the Council register reference and any public mirror.
+   See [`NOTICE`](NOTICE) §2. The markdown extracts in [`extracts/`](extracts/) remain the *linkable* working copies — link `extracts/...md#anchor`, not `sources/...pdf#page`.
 
 ## Naming convention for documents
 

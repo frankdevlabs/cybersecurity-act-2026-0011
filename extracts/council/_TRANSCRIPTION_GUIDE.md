@@ -5,8 +5,7 @@ faithful, diffable transcription of that version's operative text, structured id
 versions so `git diff` between them is meaningful.
 
 ## Source of truth
-The PDF of that document on disk: the committed copy under `sources/council/`, or, for a leaked LIMITE text such as ST 16558/26, a copy
-fetched from the link in the register and kept outside the repository.
+The PDF of that document on disk: the committed copy under `sources/council/`.
 Never transcribe from memory, a web summary, or another version's text.
 
 ## Consolidated reading

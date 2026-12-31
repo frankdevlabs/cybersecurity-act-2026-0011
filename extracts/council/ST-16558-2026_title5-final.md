@@ -3,7 +3,7 @@
 > Source: **ST 16558/26**, 2 December 2026, LIMITE — comprehensive Presidency compromise text, interinstitutional
 > file **2026/0011 (COD)**. A working-party draft, **not** a Council position.
 > Consolidated working transcription: additions applied, deletions removed, not an official text — verify against
-> the document as published by Agence Europe ([aeur.eu/f/ory](https://aeur.eu/f/ory)); the PDF is not stored in this repository.
+> the document as published by Agence Europe ([aeur.eu/f/ory](https://aeur.eu/f/ory)); [PDF](../../sources/council/ST-16558-2026_council-presidency-compromise_2026-12-02.pdf).
 > Lines marked ▸ are editorial and say what changed against [`../commission/`](../commission/).
 > See [`../../NOTICE`](../../NOTICE).
 
