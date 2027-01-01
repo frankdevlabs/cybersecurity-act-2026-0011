@@ -62,7 +62,7 @@
 |---|---|---|---|---|
 | `EDPB-EDPS-JO-4-2026` | EDPB-EDPS Joint Opinion 4/2026 on the Cybersecurity Act 2 proposals | 2026-03-18 | [`edpb-edps/EDPB-EDPS-JO-4-2026_joint-opinion_2026-03-18.pdf`](edpb-edps/EDPB-EDPS-JO-4-2026_joint-opinion_2026-03-18.pdf) | [EDPS](https://www.edps.europa.eu/system/files/2026-03/edpb_edps_jointopinion_202604_on_the_cybersecurity_act_2_proposals_en.pdf) · [Council](https://data.consilium.europa.eu/doc/document/ST-7519-2026-INIT/en/pdf) · [digest](../docs/advisory/README.md#edpb-and-edps) |
 | `EESC-INT-1109` | EESC opinion INT/1109 | 2026-04-29 | [`advisory/EESC-INT-1109_opinion_2026-04-29.pdf`](advisory/EESC-INT-1109_opinion_2026-04-29.pdf) | [OJ C/2026/3549](https://eur-lex.europa.eu/eli/C/2026/3549/oj) · [Council](https://data.consilium.europa.eu/doc/document/ST-8980-2026-INIT/en/pdf) · [digest](../docs/advisory/README.md#eesc) |
-| `COR-983-2026` | CoR opinion "Cybersecurity Review and Digital Networks Act" | 2026-10-13 | [`advisory/COR-983-2026_opinion_2026-10-13.pdf`](advisory/COR-983-2026_opinion_2026-10-13.pdf) | [Council](https://data.consilium.europa.eu/doc/document/ST-15800-2026-INIT/en/pdf) · [digest](../docs/advisory/README.md#cor) |
+| `COR-983-2026` | CoR opinion "Cybersecurity Review and Digital Networks Act" | 2026-10-13 | [`advisory/COR-983-2026_opinion_2026-10-13.pdf`](advisory/COR-983-2026_opinion_2026-10-13.pdf) | [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026IR0983) · [Council](https://data.consilium.europa.eu/doc/document/ST-15800-2026-INIT/en/pdf) · [digest](../docs/advisory/README.md#cor) |
 
 ## Member-state positions
 

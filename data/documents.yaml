@@ -395,11 +395,13 @@ documents:
     date: 2026-10-13
     limite: false
     url: https://data.consilium.europa.eu/doc/document/ST-15800-2026-INIT/en/pdf
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026IR0983
     register: "ST 15800/26"
     local: sources/advisory/COR-983-2026_opinion_2026-10-13.pdf
     notes: >-
       Rapporteur Zdeněk Hřib. Also covers 2026/0012 and the Digital Networks Act, 2026/0013. Sent to
-      the Council on 12 November 2026, ST 15800/26.
+      the Council on 12 November 2026, ST 15800/26. Listed in the EUR-Lex procedure history (HIS) as
+      CELEX 52026IR0983 / COR 2026-00983.
   - id: WK-13973-2026
     title: "Non-paper of Estonia, Finland, the Netherlands, Poland and Sweden on Title IV"
     body: Council
